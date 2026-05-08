@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geheimnisvolles Tor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #4a1c5e 0%, #c4456e 50%, #f4a261 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated stars in background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 80%, white, transparent),
+        radial-gradient(1px 1px at 15% 65%, white, transparent);
+      background-size: 200% 200%;
+      animation: twinkle 8s linear infinite;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.7; }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      color: #4a1c5e;
+      font-size: 28px;
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    .subtitle {
+      color: #c4456e;
+      font-size: 16px;
+      margin-bottom: 30px;
+      font-style: italic;
+    }
+
+    .crown {
+      font-size: 48px;
+      margin-bottom: 15px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      border: 2px solid #c4456e;
+      border-radius: 10px;
+      text-align: center;
+      font-family: inherit;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #4a1c5e;
+      box-shadow: 0 0 15px rgba(196, 69, 110, 0.3);
+    }
+
+    button {
+      background: linear-gradient(135deg, #4a1c5e, #c4456e);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 18px;
+      font-family: inherit;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .message {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 16px;
+      display: none;
+      animation: shake 0.5s;
+    }
+
+    .message.error {
+      background: #ffe5e5;
+      color: #c4456e;
+      border: 2px solid #c4456e;
+      display: block;
+    }
+
+    .message.success {
+      background: #e5ffe5;
+      color: #2d7d32;
+      border: 2px solid #2d7d32;
+      display: block;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    .hint {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #888;
+      font-style: italic;
+    }
+
+    .video-link {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #ff0000, #c4456e);
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .video-link:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(255,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="crown">👑</div>
+    <h1>Das geheimnisvolle Tor</h1>
+    <p class="subtitle">Sprich das Losungswort, hochverehrte Dame!</p>
+
+    <input type="text" id="password" placeholder="Passwort hier eingeben..." autocomplete="off">
+    <br>
+    <button onclick="checkPassword()">Tor öffnen</button>
+
+    <div id="message" class="message"></div>
+
+    <p class="hint">Tipp: Großbuchstaben und Umlaute zählen nicht!</p>
+  </div>
+
+  <script>
+    // ====== KONFIGURATION ======
+    // Hier das richtige Passwort und den YouTube-Link eintragen:
+    const RICHTIGES_PASSWORT = "JUBILAEUM"; // Umlaute werden automatisch normalisiert
+    const YOUTUBE_LINK = "https://youtu.be/mlSKqb2eSZI";
+    // ============================
+
+    // Erlaube Eingabe mit Enter-Taste
+    document.getElementById('password').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkPassword();
+    });
+
+    function normalize(str) {
+      return str
+        .toUpperCase()
+        .replace(/Ä/g, 'AE')
+        .replace(/Ö/g, 'OE')
+        .replace(/Ü/g, 'UE')
+        .replace(/ß/g, 'SS')
+        .replace(/\s/g, '');
+    }
+
+    function checkPassword() {
+      const input = document.getElementById('password').value;
+      const message = document.getElementById('message');
+
+      if (normalize(input) === normalize(RICHTIGES_PASSWORT)) {
+        // RICHTIG!
+        message.className = 'message success';
+        message.innerHTML = `
+          <strong>🎉 Gnädigste Dame, Sie haben es vollbracht! 🎉</strong><br><br>
+          Mit Ihrem brillanten Geiste haben Sie das Tor geöffnet.<br>
+          Ihr finaler Schatz erwartet Sie sogleich:<br>
+          <a href="${YOUTUBE_LINK}" class="video-link" target="_blank">▶ Zum Video</a>
+        `;
+        startConfetti();
+      } else {
+        // FALSCH!
+        message.className = 'message error';
+        message.innerHTML = '<strong>Leider falsch, Lisa – versuch es nochmal! 💜</strong>';
+        setTimeout(() => {
+          document.getElementById('password').value = '';
+          document.getElementById('password').focus();
+        }, 1500);
+      }
+    }
+
+    // Konfetti-Animation
+    function startConfetti() {
+      const colors = ['#4a1c5e', '#c4456e', '#f4a261', '#ffd700', '#ff69b4', '#00ced1'];
+      const shapes = ['🎉', '🎊', '✨', '🎈', '🌟', '💜', '🎂'];
+
+      // Klassische Konfetti-Stücke
+      for (let i = 0; i < 80; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + 'vw';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animation = `fall ${2 + Math.random() * 3}s linear`;
+          confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+          document.body.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 5000);
+        }, i * 30);
+      }
+
+      // Emoji-Konfetti
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          const emoji = document.createElement('div');
+          emoji.className = 'confetti';
+          emoji.style.left = Math.random() * 100 + 'vw';
+          emoji.style.fontSize = '24px';
+          emoji.style.background = 'transparent';
+          emoji.style.width = 'auto';
+          emoji.style.height = 'auto';
+          emoji.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+          emoji.style.animation = `fall ${3 + Math.random() * 3}s linear`;
+          document.body.appendChild(emoji);
+          setTimeout(() => emoji.remove(), 6000);
+        }, i * 100);
+      }
+    }
+
+    // Auto-fokus beim Laden
+    window.addEventListener('load', () => {
+      document.getElementById('password').focus();
+    });
+  </script>
+</body>
+</html>
